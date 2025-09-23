@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Co-Circle</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen">
+
+  <!-- Navbar -->
+  <header class="bg-white/90 backdrop-blur shadow sticky top-0 z-50">
+    <div class="container mx-auto flex items-center justify-between px-6 py-3">
+      <!-- Logo -->
+      <div class="flex items-center space-x-2">
+        <img src="https://via.placeholder.com/40x40" alt="Logo" class="h-10 w-10">
+        <span class="font-bold text-lg text-sky-600">Co-Circle</span>
+      </div>
+
+      <!-- Links -->
+      <nav class="hidden md:flex space-x-6 text-sm font-medium">
+        <a href="#" class="hover:text-sky-600">Home</a>
+        <a href="#" class="hover:text-sky-600">About us</a>
+        <a href="#" class="hover:text-sky-600">Courses</a>
+        <a href="#" class="hover:text-sky-600">Contact us</a>
+        <a href="#" class="hover:text-sky-600">FAQs</a>
+        <a href="#" class="hover:text-sky-600">Sign in</a>
+        <a href="#" class="bg-sky-600 text-white px-4 py-1 rounded-md hover:bg-sky-700">Create free account</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Daily Motivation Slider -->
+  <div class="relative w-full max-w-5xl mx-auto mt-10">
+    <div id="slider" class="overflow-hidden rounded-2xl shadow-lg">
+      <div class="flex transition-transform duration-700" id="slides">
+        <div class="min-w-full bg-white text-sky-600 h-64 flex items-center justify-center text-center p-8">
+          <h3 class="text-xl font-bold">💡 Stay consistent, success comes with patience.</h3>
+        </div>
+        <div class="min-w-full bg-sky-100 text-sky-700 h-64 flex items-center justify-center text-center p-8">
+          <h3 class="text-xl font-bold">🚀 Small progress every day leads to big achievements.</h3>
+        </div>
+        <div class="min-w-full bg-sky-200 text-sky-800 h-64 flex items-center justify-center text-center p-8">
+          <h3 class="text-xl font-bold">🔥 Believe in yourself, you are stronger than you think.</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Take Exams Section -->
+  <main class="flex-1 container mx-auto px-6 py-12">
+    
+
+    <!-- Responsive Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 place-items-center">
+
+      <!-- Live Exam Card -->
+     <div class="bg-gradient-to-r from-sky-500 to-sky-600 text-white w-72 h-44 rounded-2xl shadow-lg flex flex-col items-center justify-center text-center transform hover:scale-105 hover:shadow-2xl transition duration-300">
+  <h3 class="text-2xl font-bold">Live Exam</h3>
+  <p class="mt-2 text-sm">Join real-time online exams</p>
+
+  <!-- Clickable Button -->
+  <a href="/exams" 
+     class="mt-4 bg-white text-sky-600 px-4 py-1 rounded-lg text-sm font-medium hover:bg-gray-100 transition">
+    Start Now
+  </a>
+</div>
+     
+      <!-- Editorial -->
+      <div>
+        <a href="/editorial" 
+   class="bg-sky-100 text-sky-800 w-72 h-44 rounded-2xl shadow flex items-center justify-center text-center hover:shadow-2xl hover:bg-sky-200 transition transform hover:scale-105">
+  <p class="font-bold text-lg">📝 Editorial</p>
+</a>
+      </div>
+
+      <div>
+      <a href="/revise" 
+   class="bg-white border border-sky-400 text-sky-600 w-72 h-44 rounded-2xl shadow flex items-center justify-center text-center hover:shadow-2xl hover:bg-sky-50 transition transform hover:scale-105">
+  <p class="font-bold text-lg">📘 Revise Materials</p>
+</a>
+</div>
+ </div>
+ 
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300 py-10 mt-12">
+    <div class="container mx-auto px-6 grid md:grid-cols-3 gap-8">
+      <!-- Left -->
+      <div>
+        <img src="https://via.placeholder.com/40x40" alt="Logo" class="h-10 w-10 mb-4">
+        <p>Second Floor, 193/A, J/NA,</p>
+        <p>Dhanmondi Dhaka 1205</p>
+        <p>Email: Logic@thempire.com</p>
+        <p>Phone: 01709xxxxxx</p>
+      </div>
+
+      <!-- Company Links -->
+      <div>
+        <h3 class="font-semibold mb-2">Company</h3>
+        <ul class="space-y-1">
+          <li><a href="/views/about" class="hover:text-white">About us</a></li>
+          <li><a href="/views/privacy_policy" class="hover:text-white">Privacy Policy</a></li>
+          <li><a href="/views/Terms" class="hover:text-white">Terms and Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- Social -->
+      <div>
+        <h3 class="font-semibold mb-2">Social</h3>
+        <div class="flex space-x-3">
+          <a href="#"><img src="https://img.icons8.com/ios-filled/24/ffffff/facebook--v1.png"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/24/ffffff/twitter.png"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/24/ffffff/instagram-new.png"/></a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center text-sm text-gray-500 mt-6">
+      © 2025 Co-Circle. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- JS for Auto Slider -->
+  <script>
+    const slides = document.getElementById("slides");
+    let index = 0;
+
+    function showSlide(i) {
+      index = (i + 3) % 3; // total 3 slides
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    function nextSlide() {
+      showSlide(index + 1);
+    }
+
+    setInterval(nextSlide, 4000); // auto slide every 4s
+  </script>
+
+</body>
+</html>

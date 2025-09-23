@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Math Exam - LogicCraft</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center justify-start py-10">
+
+  <div class="bg-white w-full max-w-4xl shadow-lg rounded-xl p-8">
+    <h1 class="text-3xl font-bold text-indigo-600 text-center mb-6">Math Exam</h1>
+    <p class="text-center text-gray-600 mb-6">Answer all questions and submit to see your score.</p>
+
+    <form id="exam-form" class="space-y-6"></form>
+
+    <div class="flex justify-center mt-6">
+      <button id="submit-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2 rounded-lg">
+        Submit Exam
+      </button>
+    </div>
+
+    <div id="result" class="mt-6 text-center text-lg font-semibold text-green-600"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById("exam-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const resultDiv = document.getElementById("result");
+
+    // Fetch and render questions
+    fetch("/questions")
+      .then(res => res.json())
+      .then(questions => {
+        questions.forEach((q, idx) => {
+          const block = document.createElement("div");
+          block.className = "question-block border rounded-lg p-4 bg-gray-50";
+
+          const qText = document.createElement("p");
+          qText.innerHTML = `<strong>Q${idx+1} [${q.topic}]:</strong> ${q.questionText}`;
+          block.appendChild(qText);
+
+          q.options.forEach(opt => {
+            const label = document.createElement("label");
+            label.className = "flex items-center space-x-2 mt-2 cursor-pointer";
+            label.innerHTML = `
+              <input type="radio" name="${q._id}" value="${opt}" required
+                     class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300">
+              <span>${opt}</span>
+            `;
+            block.appendChild(label);
+          });
+
+          form.appendChild(block);
+        });
+      });
+
+    // Submit answers
+    submitBtn.addEventListener("click", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const answers = {};
+      for (const [key, value] of formData.entries()) {
+        answers[key] = value;
+      }
+
+      try {
+        const res = await fetch("/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ answers })
+        });
+        const data = await res.json();
+        resultDiv.innerText = `You scored ${data.score} out of ${data.total}`;
+      } catch (err) {
+        console.error(err);
+        resultDiv.innerText = "Error submitting exam. Please try again.";
+      }
+    });
+  </script>
+
+</body>
+</html>
